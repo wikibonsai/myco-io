@@ -1,0 +1,60 @@
+{
+  "name": "@wikibonsai/myco-io",
+  "version": "0.1.0",
+  "description": "Markdown files to Docs and back for a WikiBonsai vault: parse files into Docs, and write doc changes as file text. String-in, data-out.",
+  "license": "MPL-2.0",
+  "author": {
+    "name": "manunamz",
+    "email": "75578970+manunamz@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wikibonsai/myco-io.git"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "source": "./src/index.ts",
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.esm.js",
+  "browser": "./dist/index.umd.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "rollup -c && tsc -p tsconfig.build.json",
+    "clean": "del dist",
+    "build:clean": "yarn clean && yarn build",
+    "lint": "e=0; eslint \"src/**/*.ts\" \"test/**/*.ts\" || e=1; before-spec; type-placement; exit $e",
+    "format": "eslint --config eslint.format.mjs \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:fix": "eslint --config eslint.format.mjs --fix \"src/**/*.ts\" \"test/**/*.ts\"",
+    "ci": "e=0; yarn test || e=1; yarn lint || e=1; yarn format || e=1; yarn doc || e=1; exit $e",
+    "test": "yarn clean && yarn build && nyc mocha",
+    "doc": "doc"
+  },
+  "packageManager": "yarn@4.18.1",
+  "resolutions": {
+    "@wikibonsai/almanac-types": "portal:../almanac-types",
+    "@wikibonsai/caml": "portal:../caml",
+    "@wikibonsai/twine-utils": "portal:../twine-utils",
+    "@wikibonsai/kernel-contract": "portal:../kernel-contract",
+    "@wikibonsai/knowtree": "portal:../knowtree",
+    "@wikibonsai/trug-config": "portal:../trug-config",
+    "@wikibonsai/wikirefs": "portal:../wikirefs"
+  },
+  "dependencies": {
+    "@wikibonsai/almanac-types": "^0.1.0",
+    "@wikibonsai/kernel-contract": "^0.1.0",
+    "@wikibonsai/knowtree": "^0.1.0",
+    "@wikibonsai/trug-config": "^0.1.0",
+    "@wikibonsai/twine-utils": "^0.1.0",
+    "@wikibonsai/wikirefs": "^0.1.0"
+  },
+  "devDependencies": {
+    "@wikibonsai/soil-kit": "portal:../soil-kit/ts"
+  },
+  "keywords": [
+    "wikibonsai",
+    "parse",
+    "write",
+    "markdown"
+  ]
+}

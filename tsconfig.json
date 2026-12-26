@@ -1,0 +1,4 @@
+{
+  "extends": "@wikibonsai/soil-kit/config/tsconfig.base.json",
+  "exclude": ["dist", "node_modules"]
+}
